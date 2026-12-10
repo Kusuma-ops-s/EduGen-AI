@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduGen AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">📘</div>
+        <span>EduGen <strong>AI</strong></span>
+    </div>
+
+    <div class="tagline">Your AI Learning Assistant</div>
+</header>
+
+<main class="main">
+
+    <!-- INPUT PANEL -->
+    <section class="panel left">
+
+        <div class="panel-heading">
+            <h2>Create Learning Content</h2>
+            <p>Enter your requirements to generate educational content.</p>
+        </div>
+
+        <form id="generate-form">
+
+            <div class="form-group">
+                <label for="topic">Topic</label>
+                <textarea id="topic" name="text"
+                    placeholder="Enter your topic..."
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="lang">Language</label>
+                <select id="lang" name="lang" required>
+                    <option value="">Select Language</option>
+                    <option value="english">English</option>
+                    <option value="hindi">Hindi</option>
+                    <option value="kannada">Kannada</option>
+                    <option value="tamil">Tamil</option>
+                    <option value="telugu">Telugu</option>
+                    <option value="malayalam">Malayalam</option>
+                    <option value="marathi">Marathi</option>
+                    <option value="bengali">Bengali</option>
+                    <option value="gujarati">Gujarati</option>
+                    <option value="punjabi">Punjabi</option>
+                    <option value="french">French</option>
+                    <option value="spanish">Spanish</option>
+                    <option value="german">German</option>
+                    <option value="chinese">Chinese</option>
+                    <option value="japanese">Japanese</option>
+                    <option value="arabic">Arabic</option>
+                    <option value="russian">Russian</option>
+                    <option value="korean">Korean</option>
+                    <option value="hinglish">Hinglish</option>
+                    <option value="kanglish">Kanglish</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="diff">Difficulty Level</label>
+                <select id="diff" name="diff" required>
+                    <option value="">Select Difficulty</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="board">Education Board</label>
+                <select id="board" name="board" required>
+                    <option value="">Select Board</option>
+                    <option value="CBSE">CBSE</option>
+                    <option value="STATE">State</option>
+                    <option value="NCERT">NCERT</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="grade">Grade</label>
+                <input id="grade" type="number" name="grade"
+                    min="1" max="10" placeholder="Enter grade (1-10)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="para">Number of Paragraphs</label>
+                <input id="para" type="number" name="para"
+                    min="1" max="10" placeholder="Enter paragraphs (1-10)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lines">Lines per Paragraph</label>
+                <input id="lines" type="number" name="lines"
+                    min="1" max="10" placeholder="Enter lines (1-10)" required>
+            </div>
+
+            <button type="submit" id="generate-button">
+                Generate Content
+            </button>
+
+        </form>
+    </section>
+
+    <!-- OUTPUT PANEL -->
+    <section class="panel right">
+
+        <div class="panel-heading">
+            <h2>Generated Content</h2>
+            <p>Your AI-generated learning material will appear here.</p>
+        </div>
+
+        <div class="output">
+
+            <div class="output-toolbar">
+                <span id="output-status">Waiting for input</span>
+
+                <button type="button" id="speak-button" disabled>
+                    🔊 Speak / Stop
+                </button>
+            </div>
+
+            <div id="output-content">
+                <div id="output-placeholder">
+                    <div class="placeholder-icon">✨</div>
+                    <h3>Your content will appear here</h3>
+                    <p>Enter a topic and click Generate Content to get started.</p>
+                </div>
+
+                <div id="typed-output"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+</body>
+</html>
